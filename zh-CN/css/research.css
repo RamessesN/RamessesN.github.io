@@ -99,22 +99,6 @@
   margin: 0 0 18px;
 }
 
-#article-container .research-paper-points {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-#article-container .research-paper-points li {
-  margin: 0;
-  padding: 0;
-  line-height: 1.75;
-}
-
-#article-container .research-paper-points li + li {
-  margin-top: 10px;
-}
-
 #article-container .research-paper-keywords {
   margin: 14px 0 0;
   font-size: 0.9rem;
