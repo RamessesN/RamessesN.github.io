@@ -1,0 +1,690 @@
+<!DOCTYPE html><html lang="en" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>My AI Workflow | RamessesN's BLOG</title><meta name="author" content="Yuwei ZHAO"><meta name="copyright" content="Yuwei ZHAO"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="ffffff"><meta name="description" content="As a university student who has deeply integrated AI into my daily studies and life, I’d like to share the AI workflow I currently use and how it has helped me boost both the quality and efficiency of">
+<meta property="og:type" content="article">
+<meta property="og:title" content="My AI Workflow">
+<meta property="og:url" content="https://ramessesn.github.io/2026/12/my-ai-workflow/index.html">
+<meta property="og:site_name" content="RamessesN&#39;s BLOG">
+<meta property="og:description" content="As a university student who has deeply integrated AI into my daily studies and life, I’d like to share the AI workflow I currently use and how it has helped me boost both the quality and efficiency of">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://ramessesn.github.io/img/RamessesN.JPG">
+<meta property="article:published_time" content="2026-12-22T00:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-22T15:55:43.422Z">
+<meta property="article:author" content="Yuwei ZHAO">
+<meta property="article:tag" content="AI">
+<meta property="article:tag" content="Efficiency">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://ramessesn.github.io/img/RamessesN.JPG"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "My AI Workflow",
+  "url": "https://ramessesn.github.io/2026/12/my-ai-workflow/",
+  "image": "https://ramessesn.github.io/img/RamessesN.JPG",
+  "datePublished": "2026-12-22T00:00:00.000Z",
+  "dateModified": "2026-12-22T15:55:43.422Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Yuwei ZHAO",
+      "url": "https://github.com/RamessesN"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/clown-face-svgrepo-com.svg"><link rel="canonical" href="https://ramessesn.github.io/2026/12/my-ai-workflow/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.6.2"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        const data = { value }
+
+        if (ttl != null) {
+          data.expiry = Date.now() + ttl * 86400000
+        }
+
+        localStorage.setItem(key, JSON.stringify(data))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          const mediaQueryDark = window.matchMedia('(prefers-color-scheme: dark)')
+          const mediaQueryLight = window.matchMedia('(prefers-color-scheme: light)')
+
+          if (theme === undefined) {
+            if (mediaQueryLight.matches) activateLightMode()
+            else if (mediaQueryDark.matches) activateDarkMode()
+            else {
+              const hour = new Date().getHours()
+              const start = 6
+              const end = 18
+              const isNight =
+                start < end
+                    ? hour < start || hour >= end
+                    : hour >= start || hour < end
+              isNight ? activateDarkMode() : activateLightMode()
+            }
+            mediaQueryDark.addEventListener('change', e => {
+              if (saveToLocal.get('theme') === undefined) {
+                e.matches ? activateDarkMode() : activateLightMode()
+              }
+            })
+          } else {
+            theme === 'light' ? activateLightMode() : activateDarkMode()
+          }
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":true,"hitsPerPage":8},"languages":{"hits_empty":"No results found for: ${query}","hits_stats":"${hits} articles found"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":400,"highlightFullpage":false,"highlightMacStyle":true},
+  copy: {
+    success: 'Copy Successful',
+    error: 'Copy Failed',
+    noSupport: 'Browser Not Supported'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: 'Just now',
+    min: 'minutes ago',
+    hour: 'hours ago',
+    day: 'days ago',
+    month: 'months ago'
+  },
+  copyright: {"limitCount":150,"languages":{"author":"Author: Yuwei ZHAO","link":"Link: ","source":"Source: RamessesN's BLOG","info":"Copyright belongs to the author. For commercial use, please contact the author for authorization. For non-commercial use, please indicate the source."}},
+  lightbox: 'medium_zoom',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.0/dist/infinitegrid.min.js',
+    buttonText: 'Load More'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: true,
+  isAnchor: true,
+  percent: {
+    toc: true,
+    rightside: true,
+  },
+  autoDarkmode: true
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'My AI Workflow',
+  isHighlightShrink: true,
+  isToc: false,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="/css/research.css"><style> :root{--paper-card-border:rgba(0,0,0,.10);--paper-card-bg:rgba(0,0,0,.015);--paper-card-title:#1f2d3d} [data-theme='dark']{--paper-card-border:rgba(255,255,255,.14);--paper-card-bg:rgba(255,255,255,.04);--paper-card-title:rgba(255,255,255,.9)} #article-container .paper-card{position:relative;margin:1.2rem 0;padding:1.15rem 1.3rem;border:1px solid var(--paper-card-border);border-left:4px solid var(--default-bg-color,#425AEF);border-radius:8px;background:var(--paper-card-bg);transition:box-shadow .25s ease,transform .25s ease} #article-container .paper-card:hover{box-shadow:var(--card-hover-box-shadow);transform:translateY(-2px)} #article-container .paper-card h3.paper-card-title{margin:0 0 .55rem;padding:0;border-bottom:none;font-size:1.05rem;line-height:1.55;text-align:left} #article-container .paper-card h3.paper-card-title::before{content:none;display:none} #article-container .paper-card .paper-card-title a{color:var(--paper-card-title);font-weight:600;text-decoration:none;border-bottom:none} #article-container .paper-card .paper-card-title a:hover{color:var(--default-bg-color,#425AEF)} #article-container .paper-card p{margin:0 0 .35rem;font-size:.92rem;line-height:1.6} #article-container .paper-card p.paper-card-authors{color:var(--font-color);opacity:.88} #article-container .paper-card p.paper-card-venue{margin-bottom:.8rem;color:var(--font-color);opacity:.78} #article-container .paper-card .paper-card-links{display:flex;flex-wrap:wrap;gap:.5rem} #article-container .paper-card .paper-card-links a{display:inline-block;padding:.18rem .75rem;font-size:.82rem;line-height:1.7;border:1px solid var(--paper-card-border);border-radius:999px;color:var(--font-color);text-decoration:none;transition:all .2s ease} #article-container .paper-card .paper-card-links a:hover{background:var(--default-bg-color,#425AEF);border-color:var(--default-bg-color,#425AEF);color:#fff} @media screen and (max-width:768px){#article-container .paper-card{padding:1rem;margin:1rem 0}} </style><meta name="generator" content="Hexo 8.1.2"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/RamessesN.JPG" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">2</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">4</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">1</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-compass"></i><span> Page</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archive</span></a></li><li><a class="site-page child" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></li><li><a class="site-page child" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/projects/"><i class="fa-fw fas fa-flask"></i><span> Projects</span></a></div><div class="menus_item"><a class="site-page" href="/research/"><i class="fa-fw fas fa-book"></i><span> Research</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-language"></i><span> Language</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/2026/12/my-ai-workflow/"><i class="fa-fw fas fa-language"></i><span> English</span></a></li><li><a class="site-page child" href="/zh-CN/2026/12/my-ai-workflow/"><i class="fa-fw fas fa-language"></i><span> 中文</span></a></li></ul></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg fixed" id="page-header" style="background-image: url(/blog-assets/my-ai-workflow/ai-ecosystems-top-img.jpeg);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">RamessesN's BLOG</span></a><a class="nav-page-title" href="/"><span class="site-name">My AI Workflow</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  Back to Home</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> Search</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-compass"></i><span> Page</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archive</span></a></li><li><a class="site-page child" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></li><li><a class="site-page child" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/projects/"><i class="fa-fw fas fa-flask"></i><span> Projects</span></a></div><div class="menus_item"><a class="site-page" href="/research/"><i class="fa-fw fas fa-book"></i><span> Research</span></a></div><div class="menus_item"><span class="site-page group"><i class="fa-fw fas fa-language"></i><span> Language</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/2026/12/my-ai-workflow/"><i class="fa-fw fas fa-language"></i><span> English</span></a></li><li><a class="site-page child" href="/zh-CN/2026/12/my-ai-workflow/"><i class="fa-fw fas fa-language"></i><span> 中文</span></a></li></ul></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">My AI Workflow</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">Created</span><time class="post-meta-date-created" datetime="2026-12-22T00:00:00.000Z" title="Created 2026-12-22 00:00:00">2026-12-22</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">Updated</span><time class="post-meta-date-updated" datetime="2026-12-22T15:55:43.422Z" title="Updated 2026-12-22 15:55:43">2026-12-22</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/Experience/">Experience</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">Word Count:</span><span class="word-count">2k</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">Reading Time:</span><span>12mins</span></span><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">Post Views:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><div id="post-outdate-notice" data="{&quot;limitDay&quot;:365,&quot;messagePrev&quot;:&quot;这篇文章已经发布&quot;,&quot;messageNext&quot;:&quot;天了，内容可能已经过时。&quot;,&quot;postUpdate&quot;:&quot;2026-12-22 15:55:43&quot;}" hidden></div><p>As a university student who has deeply integrated AI into my daily studies and life, I’d like to share the AI workflow I currently use and how it has helped me boost both the quality and efficiency of my work across the board. There is no denying how fast AI has progressed in recent years. Looking at my own experience, I went from Baidu’s early ERNIE in 2023, which frequently gave irrelevant answers and was practically unusable, to switching over to overseas ecosystems and now using the “Big Three” of Claude, ChatGPT, and Gemini. That leap would have been almost unimaginable just two or three years ago. Behind this isn’t merely iterative model upgrades; more importantly, the very paradigm of how we use AI has shifted significantly.</p>
+<p>I still vividly remember early last year (2025), when I used models like ChatGPT and Kimi to help me study discrete mathematics. They handled text comprehension just fine, but as soon as a problem leaned toward computation, such as matrix operations or graph theory (like Dijkstra’s shortest-path algorithm), the results were almost disappointing. The reason today’s large language models handle these problems so effortlessly owes a great deal to the reasoning and execution chains guided by a <em>harness</em>. In the past, models mostly brute-forced answers through probabilistic next-token prediction. Even though their language understanding wasn’t weak, when it came to computation they were essentially guessing from context rather than actually doing the math — which is the well-known problem of “hallucination.” A harness, by contrast, hooks the LLM up to external tools: when the model recognizes it needs to perform matrix multiplication, for instance, the harness guides it to actually invoke a calculator or code execution tool, obtain the real result, and continue reasoning from the return value instead of blindly hallucinating an answer.</p>
+<p>Although a harness is essentially an outer framework that orchestrates tools and rounds out a model’s chain of thought, watching an interview with Boris Cherny (the lead behind Claude Code) made me realize an even more interesting trend: AI labs are actually using harnesses to train and refine the intelligence of the models themselves. If one day a model’s intrinsic reasoning becomes strong enough to tackle these problems directly and reliably, we might no longer need a harness in the middle to coordinate its logic.</p>
+<div role="separator" style="width: 90%; margin: 32px auto; line-height: 0;">
+  <svg viewBox="0 0 690 3" preserveAspectRatio="none" aria-hidden="true" style="display: block; width: 100%; height: 3px; overflow: visible;">
+    <line x1="1.5" y1="1.5" x2="688.5" y2="1.5" style="stroke: var(--font-color); stroke-width: 3; stroke-dasharray: 7 13; stroke-linecap: round;"/>
+  </svg>
+</div>
+
+<p>Okay, that’s enough setup. I mainly wanted to share my big-picture view of where LLMs are heading right now. Now onto the main topic: how I built this AI workflow step by step.</p>
+<p>&lt;2026&#x2F;07&gt; fell right into the gap between finishing my year 3, heading home for summer break, and starting the fall semester in September. Originally, I was pretty dismissive of things like OpenClaw, because back in 2024 I had tried Cursor hooked up to the ChatGPT model of the time, and the experience felt completely unusable — it broke a project codebase I’d spent a month writing, leaving me to fix everything piece by piece. Ever since then, I had zero goodwill or expectations left for AI agents.</p>
+<p>During that same summer break, though, I kept seeing posts online raving about how good AI agents had become, and a younger schoolmate strongly urged me to try the cutting-edge Claude Code. I walked through the setup back-and-forth in the Gemini app and manually configured the Claude Code CLI. Because connecting directly to Claude models from China isn’t viable (it easily gets accounts banned), I looked into several workarounds on GitHub, such as <a target="_blank" rel="noopener" href="https://github.com/farion1231/cc-switch">CCSwitch</a>. Weighing the freedom for custom modification, I ultimately settled on a local reverse-proxy solution called <a target="_blank" rel="noopener" href="https://github.com/musistudio/claude-code-router">Claude-Code-Router</a> — you could say my entire current AI workflow is built around it. In simple terms, a local reverse proxy receives and forwards requests from different AI providers in a unified way, then plugs them into the Claude Code harness so I can dispatch models from multiple labs in one place. Looking back, I feel pretty lucky that I started straight with Claude Code. If my first experience had been another harness like <a target="_blank" rel="noopener" href="https://github.com/NousResearch/hermes-agent">hermes</a> or <a target="_blank" rel="noopener" href="https://github.com/earendil-works/pi">pi</a>, I probably wouldn’t have had nearly as much patience for AI as I do today — Claude Code is just that good.</p>
+<p>&lt;2026&#x2F;08&gt; After two weeks of running Claude Code backed by DeepSeek, I was no longer satisfied with the basics and started actively exploring more advanced setups, building multi-agent workflows and hooking up various Skills and MCP tools. Kimi-K3 was hugely popular in China around that time, so I took the opportunity to gradually wire up models from different AI providers inside CCR (Claude-Code-Router). I topped up Kimi with 50 RMB just to feel how smooth a stronger model was to work with. It really was great, and it really did burn through cash. After connecting Blender MCP, I asked Kimi to build a 3D model of Minecraft’s Steve; by the time it had barely stacked the basic blocky body parts together, both my deposit and the bonus credits were completely gone.</p>
+<figure style="margin: 1.5rem 0; text-align: center;">
+  <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/blog-assets/my-ai-workflow/multi-agent-workflow-en.png" alt="Multi-Agent Task Routing and Fallback Flowchart" style="display: block; width: 100%; max-width: 100%; height: auto; margin: 0 auto; border-radius: 8px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.10);">
+</figure>
+
+<p>Around then, ChatGPT’s 5.6 series was sitting at the top of the performance charts, so I went ahead and got a Plus subscription. Since CCR also supports routing models from Codex into Claude Code, <code>chatgpt-5.6-terra</code> and <code>luna</code> served for a while as the “lead agents” in my multi-agent setup (I rarely used <code>Sol</code>, because its quota is genuinely tiny 😂). I also tried out the Codex App along the way, though honestly, when it comes to harness design, OpenAI still can’t compete with Anthropic.</p>
+<p>That setup lasted until the start of the new semester. By &lt;2026&#x2F;09&gt;, I kept hearing that Claude’s latest model at the time was extraordinarily good with generous usage limits. Since I was now abroad, there was no reason not to subscribe and experience “real AI” (Claude Code had blown me away so many times that I’d always had a soft spot for Anthropic).</p>
+<p>My 4th year came with a major individual project that had to run inside a virtual machine. Since my daily driver is a Mac, quite a few components (such as parts of Nvidia’s CUDA ecosystem) had to be rewritten to run on Apple Silicon’s ARM CPU and Metal GPU. Claude powered straight through those tough problems for me and even helped port my Mac workflow into the VM. At first I planned to duplicate the entire setup verbatim, but later realized tracking usage quotas separately would be inconvenient. So I had Claude redesign it: the VM only installs the Claude Code CLI, while routing straight through a local gateway to the CCR instance running on my host Mac.</p>
+<p>I have to admit Anthropic’s products really click with me — the Claude App feels far nicer to use than OpenAI’s Codex, so for several long-running projects I use the App directly instead of the CLI. By this point, my CCR ecosystem had started taking shape: my multi-agent setup connected 7–8 AI providers, and I had begun designing collaboration conventions across models in <code>CLAUDE.md</code> and <code>agents/</code>.</p>
+<p>This period also happened to be Google Gemini’s darkest hour. After <code>3.1-pro</code>, Gemini was at a low ebb. Even though plenty of people were laughing at <code>3.8-flash</code>, I still decided to wire it into my workflow: even if it couldn’t shoulder complex tasks solo, as long as it could follow instructions from models like Claude and execute its assigned slice well, it was a good model (fortunately, after Gemini 4 arrived, every member of the “periodic table” family turned out impressively strong — how the tables turn!).</p>
+<p>&lt;2026&#x2F;10&gt; At this point, I was quite satisfied with my existing AI workflow and mostly made minor tweaks, swapping in new models whenever a lab shipped one, without any qualitative leap in the workflow itself.</p>
+<p>My final year project required reading a huge pile of English papers, often side by side with a translation. I used to rely on Youdao Translate — its document translation quality really is great, but paying hundreds of RMB a year for VIP just didn’t feel worth it. With AI pointing the way, I found an open-source alternative on GitHub called <a target="_blank" rel="noopener" href="https://github.com/PDFMathTranslate/PDFMathTranslate-next">PDFMathTranslate</a>, whose quality comes very close to Youdao while also supporting custom AI models. With AI’s help, I customized it to fit my own taste: revamping the frontend UI, updating the backend AI interface, and routing everything through my unified CCR gateway.</p>
+<figure style="margin: 1.5rem 0; text-align: center;">
+  <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/blog-assets/my-ai-workflow/pdfmathtranslate.png" alt="Customized PDFMathTranslate interface" style="display: block; width: 100%; max-width: 100%; height: auto; margin: 0 auto; border-radius: 8px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);">
+</figure>
+
+<p>&lt;2026&#x2F;11&gt; Once again I got restless with the status quo and felt I could push things a step further. Using my existing workflow, I built <code>CCR Menubar</code> — a macOS menu bar utility for keeping an eye on usage across AI providers at a glance and triggering common actions with one click.</p>
+<figure style="margin: 1.5rem auto; max-width: 680px; text-align: center;">
+  <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/blog-assets/my-ai-workflow/ccr-menubar-combined.png" alt="CCR Menubar main panel and expanded submenus" style="display: block; width: 100%; height: auto; margin: 0 auto;">
+</figure>
+
+<p>Its feature set grew organically over time. At first it only tracked token usage and corresponding API costs, until I suddenly realized it could do way more than that. First, I integrated PDFMathTranslate, the paper translator I use all the time. Around then, an open-source reverse-engineering project called <a target="_blank" rel="noopener" href="https://github.com/morluto/rea">REA</a> was trending on GitHub, so I also had AI reverse-engineer my Cherry keyboard driver — since Cherry Utility doesn’t support macOS, I built a web-based driver specifically for my keyboard and plugged that into CCR Menubar too. On top of that, working with AI often means keeping my laptop awake instead of letting it sleep; I used to open a terminal and type <code>caffeinate -dim</code> manually every time, and now that’s a one-click toggle right in the menu bar.</p>
+<figure style="margin: 1.5rem auto; max-width: 640px; text-align: center;">
+  <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/blog-assets/my-ai-workflow/cherry-pixiu75-web-driver.png" alt="Cherry PIXIU 75 web-based driver interface" style="display: block; width: 100%; height: auto; margin: 0 auto; border-radius: 8px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);">
+</figure>
+
+<p>&lt;2026&#x2F;12&gt; This MacBook Pro M4 is practically everything to me — the starting point of my dreams. I’ve been using CrossOver since 2023 to run Windows apps and play Windows games on my Mac. Gaming demands sustained performance, so I used to rely on Macs Fan Control to pin the fans at max speed. Now, with AI this capable at my side, there’s no reason to keep depending on closed-source software like that. With AI’s guidance, I found the open-source project <a target="_blank" rel="noopener" href="https://github.com/agoodkind/macos-smc-fan">SMC-Fan</a>, tailored a version to my own habits, and tucked it right into CCR Menubar as well.</p>
+<p>Watching this utility grow richer and gradually cover more of my daily routine got me wondering: could I eventually build a personal AI butler of my very own, using this menu bar app as the entry point to handle most of what I need on my computer?</p>
+<p>At the same time, to keep things reliable, the multi-agent setup on my machine had grown increasingly sprawling. Originally, the model-routing rules inside <code>CLAUDE.md</code> and <code>agents/</code> were all giant walls of plain text with terrible readability. So I refactored them into a branching flowchart structure — not only is it clear at a glance, it also saves tokens in practice and makes future iterations far easier to maintain.</p>
+<p>As for where this AI workflow goes next, the thing I’m most excited to build is a virtual avatar for my future AI butler. There are plenty of Stable Diffusion-based approaches out there, but their overhead is just too heavy for me: the compute and cost are out of reach, my laptop isn’t specced to run them locally anyway, and honestly I don’t like keeping heavy models idling on my machine — it’s too hard on the hardware. Instead, I plan to build a pure-text digital avatar right in the CLI, keeping it lightweight with minimal footprint on my Mac.</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>Author: </span><span class="post-copyright-info"><a target="_blank" rel="noopener" href="https://github.com/RamessesN">Yuwei ZHAO</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>Link: </span><span class="post-copyright-info"><a href="https://ramessesn.github.io/2026/12/my-ai-workflow/">https://ramessesn.github.io/2026/12/my-ai-workflow/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>Copyright Notice: </span><span class="post-copyright-info">All articles on this blog are licensed under <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> unless otherwise stated.</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/AI/">AI</a><a class="post-meta__tags" href="/tags/Efficiency/">Efficiency</a></div><div class="post-share"><div class="social-share" data-image="/img/RamessesN.JPG" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related full-width" href="/2026/08/undergraduate-research/" title="My Undergraduate Research Journey and Reflections"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-right"><div class="info-1"><div class="info-item-1">Next</div><div class="info-item-2">My Undergraduate Research Journey and Reflections</div></div><div class="info-2"><div class="info-item-1">As an undergraduate at Ocean University of China, I met my research advisor, Gao Feng, purely by chance in my sophomore year at a student club event. He is, I’d say, the person who set me on the path of academia. I major in Computer Science and Technology. I started university in 2023, just as AI was entering a period of explosive growth, and I quickly became fascinated by this rapidly emerging field. By nature, I’m not very good at striking up conversations, nor am I naturally very proactive...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>Related Articles</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/2026/12/my-ai-workflow/" title="My AI Workflow"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-22</div><div class="info-item-2">My AI Workflow</div></div><div class="info-2"><div class="info-item-1">As a university student who has deeply integrated AI into my daily studies and life, I’d like to share the AI workflow I currently use and how it has helped me boost both the quality and efficiency of my work across the board. There is no denying how fast AI has progressed in recent years. Looking at my own experience, I went from Baidu’s early ERNIE in 2023, which frequently gave irrelevant answers and was practically unusable, to switching over to overseas ecosystems and now using the “Big ...</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/RamessesN.JPG" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">Yuwei ZHAO</div><div class="author-info-description">Computer Science @ OUC<br>Robotics @ Heriot-Watt</div><div class="site-data"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">2</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">4</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">1</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/RamessesN"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons"><a class="social-icon" href="mailto:stanley_zhao0113@outlook.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a><a class="social-icon" href="https://www.linkedin.com/in/stanley-zhao-64b87237b/" target="_blank" title="LinkedIn"><i class="fab fa-linkedin" style="color: #0077b5;"></i></a><a class="social-icon" href="https://orcid.org/0009-0002-4134-3176" target="_blank" title="ORCID"><i class="fab fa-orcid" style="color: #A6CE39;"></i></a><a class="social-icon" href="https://scholar.google.com/citations?user=H2GOe4cAAAAJ&amp;hl=en" target="_blank" title="Google Scholar"><i class="fab fa-google-scholar" style="color: #4285F4;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>Announcement</span></div><div class="announcement_content">Welcome to my blog notes on Tech Diaries & Life Notes</div></div><div class="sticky_layout"><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>Recent Posts</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/12/my-ai-workflow/" title="My AI Workflow">My AI Workflow</a><time datetime="2026-12-22T00:00:00.000Z" title="Created 2026-12-22 00:00:00">2026-12-22</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/08/undergraduate-research/" title="My Undergraduate Research Journey and Reflections">My Undergraduate Research Journey and Reflections</a><time datetime="2026-08-20T23:00:00.000Z" title="Created 2026-08-21 00:00:00">2026-08-21</time></div></div></div></div></div></div></main><footer id="footer" style="background-image: url(/img/footer.jpg);"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2026 By Yuwei ZHAO</span><span class="framework-info"><span>Framework </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>Theme </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.6.2</a></span></div><div class="footer_custom_text">Powered by Hexo & Butterfly · Yuwei ZHAO</div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="Reading Mode"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="Toggle Between Light and Dark Mode"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="Toggle Between Single-column and Double-column"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="Settings"><i class="fas fa-cog fa-spin"></i></button><button id="go-up" type="button" title="Back to Top"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.6.2"></script><script src="/js/main.js?v=5.6.2"></script><script src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js"></script><script src="https://cdn.jsdelivr.net/npm/vanilla-lazyload@19.1.3/dist/lazyload.iife.min.js"></script><div class="js-pjax"><script>(() => {
+  const parseViewBox = viewBox => {
+    if (!viewBox) return null
+    const parts = viewBox.trim().split(/[\s,]+/).map(n => Number(n))
+    if (parts.length !== 4 || parts.some(n => Number.isNaN(n))) return null
+    return parts
+  }
+
+  const getSvgViewBox = svg => {
+    const attr = parseViewBox(svg.getAttribute('viewBox'))
+    if (attr) return attr
+
+    // Fallback: use bbox to build a viewBox
+    try {
+      const bbox = svg.getBBox()
+      if (bbox && bbox.width && bbox.height) return [bbox.x, bbox.y, bbox.width, bbox.height]
+    } catch (e) {
+      // getBBox may fail on some edge cases; ignore
+    }
+
+    const w = Number(svg.getAttribute('width')) || 0
+    const h = Number(svg.getAttribute('height')) || 0
+    if (w > 0 && h > 0) return [0, 0, w, h]
+    return [0, 0, 100, 100]
+  }
+
+  const setSvgViewBox = (svg, vb) => {
+    svg.setAttribute('viewBox', `${vb[0]} ${vb[1]} ${vb[2]} ${vb[3]}`)
+  }
+
+  const clamp = (v, min, max) => Math.max(min, Math.min(max, v))
+
+  const openSvgInNewTab = ({ source, initViewBox }) => {
+    const getClonedSvg = () => {
+      if (typeof source === 'string') {
+        const template = document.createElement('template')
+        template.innerHTML = source.trim()
+        const svg = template.content.querySelector('svg')
+        return svg ? svg.cloneNode(true) : null
+      }
+      if (source && typeof source.cloneNode === 'function') {
+        return source.cloneNode(true)
+      }
+      return null
+    }
+
+    const clone = getClonedSvg()
+    if (!clone) return
+    if (initViewBox && initViewBox.length === 4) {
+      clone.setAttribute('viewBox', initViewBox.join(' '))
+    }
+    if (!clone.getAttribute('xmlns')) clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg')
+    if (!clone.getAttribute('xmlns:xlink') && clone.innerHTML.includes('xlink:')) {
+      clone.setAttribute('xmlns:xlink', 'http://www.w3.org/1999/xlink')
+    }
+    // inject background to match current theme
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark'
+    const bg = getComputedStyle(document.body).backgroundColor || (isDark ? '#1e1e1e' : '#ffffff')
+    if (!clone.style.background) clone.style.background = bg
+
+    const serializer = new XMLSerializer()
+    const svgSource = serializer.serializeToString(clone)
+    const htmlSource = `<!doctype html><html><head><meta charset="utf-8" />
+      <style>
+        html, body { width: 100%; height: 100%; margin: 0; display: flex; align-items: center; justify-content: center; background: ${bg}; }
+        svg { max-width: 100%; max-height: 100%; height: auto; width: auto; }
+      </style>
+      </head><body>${svgSource}</body></html>`
+    const blob = new Blob([htmlSource], { type: 'text/html;charset=utf-8' })
+    const url = URL.createObjectURL(blob)
+    window.open(url, '_blank', 'noopener')
+
+    setTimeout(() => URL.revokeObjectURL(url), 5000)
+  }
+
+  const attachMermaidViewerButton = wrap => {
+    let btn = wrap.querySelector('.mermaid-open-btn')
+    if (!btn) {
+      btn = document.createElement('button')
+      btn.type = 'button'
+      btn.className = 'mermaid-open-btn'
+      wrap.appendChild(btn)
+    }
+
+    btn.innerHTML = '<i class="fa fa-search fa-fw" aria-hidden="true"></i>'
+
+    if (!btn.__mermaidViewerBound) {
+      btn.addEventListener('click', e => {
+        e.preventDefault()
+        e.stopPropagation()
+        const svg = wrap.__mermaidOriginalSvg || wrap.querySelector('svg')
+        if (!svg) return
+        const initViewBox = wrap.__mermaidInitViewBox
+        openSvgInNewTab({ source: svg, initViewBox })
+      })
+      btn.__mermaidViewerBound = true
+    }
+  }
+
+  // Zoom around a point (px, py) in the SVG viewport (in viewBox coordinates)
+  const zoomAtPoint = (vb, factor, px, py) => {
+    const w = vb[2] * factor
+    const h = vb[3] * factor
+    const nx = px - (px - vb[0]) * factor
+    const ny = py - (py - vb[1]) * factor
+    return [nx, ny, w, h]
+  }
+
+  const initMermaidGestures = wrap => {
+    // Clean up previous event listeners and pending frames
+    if (wrap.__mermaidAbortController) {
+      wrap.__mermaidAbortController.abort()
+      if (wrap.__mermaidRafId) cancelAnimationFrame(wrap.__mermaidRafId)
+    }
+    const ac = new AbortController()
+    wrap.__mermaidAbortController = ac
+    const svg = wrap.querySelector('svg')
+    if (!svg) return
+
+    // Ensure viewBox exists so gestures always work
+    const initVb = getSvgViewBox(svg)
+    wrap.__mermaidInitViewBox = initVb
+    wrap.__mermaidCurViewBox = initVb.slice()
+    setSvgViewBox(svg, initVb)
+    // Disable default gestures to prevent scroll chaining and pinch-zoom penetration in Chrome
+    svg.style.touchAction = 'none'
+
+    // Cache BoundingClientRect, throttled on scroll to reduce reflow
+    let cachedRect = svg.getBoundingClientRect()
+    let rectDirty = false
+    const markRectDirty = () => { rectDirty = true }
+    window.addEventListener('resize', markRectDirty, { signal: ac.signal })
+    window.addEventListener('scroll', markRectDirty, { signal: ac.signal, capture: true })
+    const getRect = () => {
+      if (rectDirty) {
+        cachedRect = svg.getBoundingClientRect()
+        rectDirty = false
+      }
+      return cachedRect
+    }
+
+    // Precompute clamp bounds from initial viewBox
+    const minW = initVb[2] * 0.1
+    const maxW = initVb[2] * 10
+    const minH = initVb[3] * 0.1
+    const maxH = initVb[3] * 10
+    const clampVb = vb => {
+      const out = vb.slice()
+      out[2] = clamp(out[2], minW, maxW)
+      out[3] = clamp(out[3], minH, maxH)
+      return out
+    }
+
+    // Throttle DOM updates using requestAnimationFrame
+    let pendingVb = null
+    let rafId = null
+    const applyVb = () => {
+      if (pendingVb) {
+        wrap.__mermaidCurViewBox = pendingVb
+        setSvgViewBox(svg, pendingVb)
+        pendingVb = null
+      }
+      rafId = null
+      wrap.__mermaidRafId = null
+    }
+    const setCurVb = vb => {
+      pendingVb = clampVb(vb)
+      if (!rafId) {
+        rafId = requestAnimationFrame(applyVb)
+        wrap.__mermaidRafId = rafId
+      }
+    }
+
+    const state = {
+      pointers: new Map(),
+      startVb: null,
+      startDist: 0,
+      lastPointerX: 0,
+      lastPointerY: 0
+    }
+
+    const onPointerDown = e => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return
+      svg.setPointerCapture(e.pointerId)
+      const curVb = wrap.__mermaidCurViewBox
+      state.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY })
+      if (state.pointers.size === 1) {
+        state.startVb = curVb.slice()
+        state.lastPointerX = e.clientX
+        state.lastPointerY = e.clientY
+      } else if (state.pointers.size === 2) {
+        const pts = [...state.pointers.values()]
+        const dx = pts[0].x - pts[1].x
+        const dy = pts[0].y - pts[1].y
+        state.startDist = Math.hypot(dx, dy)
+        state.startVb = curVb.slice()
+      }
+    }
+
+    const onPointerMove = e => {
+      if (!state.pointers.has(e.pointerId)) return
+      state.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY })
+      const curVb = wrap.__mermaidCurViewBox
+      const rect = getRect()
+      if (state.pointers.size === 1 && state.startVb) {
+        const p = state.pointers.values().next().value
+        const dxClient = p.x - state.lastPointerX
+        const dyClient = p.y - state.lastPointerY
+        state.lastPointerX = p.x
+        state.lastPointerY = p.y
+        const dx = dxClient * (curVb[2] / rect.width)
+        const dy = dyClient * (curVb[3] / rect.height)
+        setCurVb([curVb[0] - dx, curVb[1] - dy, curVb[2], curVb[3]])
+        return
+      }
+      if (state.pointers.size === 2 && state.startVb && state.startDist > 0) {
+        const pts = [...state.pointers.values()]
+        const dx = pts[0].x - pts[1].x
+        const dy = pts[0].y - pts[1].y
+        const dist = Math.hypot(dx, dy)
+        if (!dist) return
+        const factor = state.startDist / dist
+        const cx = (pts[0].x + pts[1].x) / 2
+        const cy = (pts[0].y + pts[1].y) / 2
+        const px = curVb[0] + (cx - rect.left) * (curVb[2] / rect.width)
+        const py = curVb[1] + (cy - rect.top) * (curVb[3] / rect.height)
+        setCurVb(zoomAtPoint(state.startVb, factor, px, py))
+      }
+    }
+
+    const onPointerUpOrCancel = e => {
+      // Release PointerCapture to avoid event capture anomalies
+      if (svg.hasPointerCapture && svg.hasPointerCapture(e.pointerId)) {
+        svg.releasePointerCapture(e.pointerId)
+      }
+      state.pointers.delete(e.pointerId)
+      if (state.pointers.size === 0) {
+        state.startVb = null
+        state.startDist = 0
+      } else if (state.pointers.size === 1) {
+        const p = state.pointers.values().next().value
+        state.lastPointerX = p.x
+        state.lastPointerY = p.y
+      }
+    }
+
+    const onWheel = e => {
+      // Prevent event bubbling from triggering external scroll
+      e.preventDefault()
+      e.stopPropagation()
+      // Normalize deltaY across deltaMode (Chrome uses pixels, Safari uses lines)
+      let delta = e.deltaY
+      if (e.deltaMode === 1) delta *= 16
+      else if (e.deltaMode === 2) delta *= 400
+
+      // Continuous zoom factor: smoother than fixed 1.1/0.9 steps
+      const zoomFactor = Math.pow(1.001, delta)
+
+      const curVb = wrap.__mermaidCurViewBox
+      const rect = getRect()
+      const px = curVb[0] + (e.clientX - rect.left) * (curVb[2] / rect.width)
+      const py = curVb[1] + (e.clientY - rect.top) * (curVb[3] / rect.height)
+      setCurVb(zoomAtPoint(curVb, zoomFactor, px, py))
+    }
+
+    const onDblClick = () => {
+      const init = wrap.__mermaidInitViewBox
+      if (init) setCurVb(init)
+    }
+
+    svg.addEventListener('pointerdown', onPointerDown, { signal: ac.signal })
+    svg.addEventListener('pointermove', onPointerMove, { signal: ac.signal })
+    svg.addEventListener('pointerup', onPointerUpOrCancel, { signal: ac.signal })
+    svg.addEventListener('pointercancel', onPointerUpOrCancel, { signal: ac.signal })
+    svg.addEventListener('wheel', onWheel, { passive: false, signal: ac.signal })
+    svg.addEventListener('dblclick', onDblClick, { signal: ac.signal })
+  }
+
+  const runMermaid = ele => {
+    window.loadMermaid = true
+    const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'default'
+    ele.forEach((item, index) => {
+      const mermaidSrc = item.firstElementChild
+      // Clean up event listeners before removing old SVG
+      if (item.__mermaidAbortController) {
+        item.__mermaidAbortController.abort()
+      }
+      const oldSvg = item.querySelector('svg')
+      if (oldSvg) oldSvg.remove()
+      let config = {}
+      try {
+        config = mermaidSrc.dataset.config ? JSON.parse(mermaidSrc.dataset.config) : {}
+      } catch (e) {
+        console.warn('[mermaid] failed to parse dataset.config:', e)
+      }
+      if (!config.theme) {
+        config.theme = theme
+      }
+      const mermaidThemeConfig = `%%{init: ${JSON.stringify(config)}}%%\n`
+      const mermaidID = `mermaid-${index}`
+      const mermaidDefinition = mermaidThemeConfig + mermaidSrc.textContent
+
+      const renderMermaid = svg => {
+        mermaidSrc.insertAdjacentHTML('afterend', svg)
+        if (true) initMermaidGestures(item)
+        item.__mermaidOriginalSvg = svg
+        if (true) attachMermaidViewerButton(item)
+      }
+
+      const handleError = err => {
+        console.error(`[mermaid] render failed for block #${index}:`, err)
+        const errorEl = document.createElement('div')
+        errorEl.className = 'mermaid-error'
+        errorEl.textContent = `Mermaid render error: ${err.message || err}`
+        mermaidSrc.insertAdjacentElement('afterend', errorEl)
+      }
+
+      try {
+        const renderFn = mermaid.render(mermaidID, mermaidDefinition)
+        // mermaid v9 and v10 compatibility
+        if (typeof renderFn === 'string') {
+          renderMermaid(renderFn)
+        } else {
+          renderFn.then(({ svg }) => renderMermaid(svg)).catch(handleError)
+        }
+      } catch (err) {
+        handleError(err)
+      }
+    })
+  }
+
+  const codeToMermaid = $article => {
+    const codeMermaidEle = $article.querySelectorAll('pre > code.mermaid')
+    if (codeMermaidEle.length === 0) return
+
+    codeMermaidEle.forEach(ele => {
+      const preEle = document.createElement('pre')
+      preEle.className = 'mermaid-src'
+      preEle.hidden = true
+      preEle.textContent = ele.textContent
+      const newEle = document.createElement('div')
+      newEle.className = 'mermaid-wrap'
+      newEle.appendChild(preEle)
+      ele.parentNode.replaceWith(newEle)
+    })
+  }
+
+  const loadMermaid = () => {
+    const $article = document.getElementById('article-container')
+    if (!$article) return
+
+    if (false) codeToMermaid($article)
+    const $mermaid = $article.querySelectorAll('.mermaid-wrap')
+    if ($mermaid.length === 0) return
+
+    const runMermaidFn = () => runMermaid($mermaid)
+    btf.addGlobalFn('themeChange', runMermaidFn, 'mermaid')
+    window.loadMermaid ? runMermaidFn() : btf.getScript('https://cdn.jsdelivr.net/npm/mermaid@11.16.0/dist/mermaid.min.js').then(runMermaidFn)
+  }
+
+  btf.addGlobalFn('encrypt', loadMermaid, 'mermaid')
+  window.pjax ? loadMermaid() : document.addEventListener('DOMContentLoaded', loadMermaid)
+})()</script></div><script id="click-heart" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/dist/click-heart.min.js" async="async" mobile="false"></script><script src="https://cdn.jsdelivr.net/npm/pjax@0.2.8/pjax.min.js" defer="defer"></script><script>document.addEventListener('DOMContentLoaded', () => {
+  const pjaxSelectors = ["head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"]):not([data-fancybox])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      if (!item.parentNode) return
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || ''
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    const responseURL = e.request && e.request.responseURL
+    if (e.request && e.request.status === 404) {
+      false
+        ? pjax.loadUrl('/404.html')
+        : responseURL && (window.location.href = responseURL)
+    } else if (responseURL) {
+      window.location.href = responseURL
+    }
+  })
+})</script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">Search</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  Loading Database</span></div><div class="local-search-input"><input placeholder="Searching..." type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=5.6.2"></script></div></div></body></html>
